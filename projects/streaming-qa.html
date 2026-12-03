@@ -10,7 +10,7 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Christos Skapetis">
     <meta property="og:title" content="Streaming Web Question Answering on Kubernetes">
-    <meta property="og:description" content="Ask a question; the system searches the live web, reads the pages in parallel and answers with citations. Public demo on Google Cloud coming soon.">
+    <meta property="og:description" content="Ask a question; the system searches the live web, reads the pages in parallel and answers with citations. Try the live demo on Google Cloud.">
     <meta property="og:url" content="https://skapis9999.github.io/projects/streaming-qa.html">
     <meta property="og:image" content="https://skapis9999.github.io/og-image.png">
     <meta name="theme-color" content="#0a0a0c">
@@ -35,19 +35,19 @@
     <div class="wrap">
         <div class="kicker"><span class="num">P.01</span> Personal project · RAG &amp; Streaming <span class="rule"></span></div>
         <h1>Streaming Web Question Answering on Kubernetes</h1>
-        <p class="tagline">Ask a question; the system searches the live web, reads the pages in parallel and answers with citations. My 2023 diploma thesis, rebuilt on Kafka and Spark, with a public demo on the way.</p>
+        <p class="tagline">Ask a question; the system searches the live web, reads the pages in parallel and answers with citations. My 2023 diploma thesis, rebuilt on Kafka and Spark, and live on Google Cloud.</p>
         <dl class="meta-grid">
             <div><dt>Type</dt><dd>Personal project</dd></div>
             <div><dt>When</dt><dd>November – December 2026</dd></div>
-            <div><dt>Runs on</dt><dd>Local Kubernetes · Google Cloud (demo coming soon)</dd></div>
+            <div><dt>Runs on</dt><dd>Google Cloud (Cloud Run + GKE) · local Kubernetes</dd></div>
             <div><dt>Stack</dt><dd>Kafka · Spark · Qdrant · Ollama / Claude · Tavily · FastAPI · KEDA · Prometheus</dd></div>
         </dl>
         <div class="link-row">
-            <a class="btn btn-primary" href="https://github.com/Skapis9999/Dynamic-Internet-based-Question-Answering-System" target="_blank" rel="noopener">View repository →</a>
-            <a class="btn btn-ghost" href="https://wqa-778111795428.europe-west4.run.app" target="_blank" rel="noopener">Live demo (coming soon) ↗</a>
+            <a class="btn btn-primary" href="https://wqa-778111795428.europe-west4.run.app" target="_blank" rel="noopener">Try the live demo ↗</a>
+            <a class="btn btn-ghost" href="https://github.com/Skapis9999/Dynamic-Internet-based-Question-Answering-System" target="_blank" rel="noopener">View repository →</a>
             <a class="btn btn-ghost" href="https://github.com/Skapis9999/DiplomaThesis" target="_blank" rel="noopener">View the original thesis repository</a>
         </div>
-        <p class="tagline" style="font-size:0.9em;margin-top:14px">The demo is open to visitors in the Netherlands and Greece: one question a day, or three with Google sign-in.</p>
+        <p class="tagline" style="font-size:0.9em;margin-top:14px">The demo is open to visitors in the Netherlands and Greece: one question a day, or three with Google sign-in. After a quiet spell it takes a moment to wake up.</p>
     </div>
 </header>
 
@@ -111,11 +111,12 @@
 
 <section class="p-section">
     <div class="wrap">
-        <h2 class="reveal">Going public</h2>
-        <p class="lede reveal">The next step is a <a href="https://wqa-778111795428.europe-west4.run.app" target="_blank" rel="noopener">public demo</a> (coming soon). The web page and API run on Cloud Run; Kafka, Spark, Qdrant and the workers run on GKE Autopilot, reachable only over a private network.</p>
+        <h2 class="reveal">Live on Google Cloud</h2>
+        <p class="lede reveal">The <a href="https://wqa-778111795428.europe-west4.run.app" target="_blank" rel="noopener">public demo</a> runs the same pipeline in the cloud. The web page and API run on Cloud Run; Kafka, Spark, Qdrant and the workers share one GKE Autopilot Spot node, reachable only over a private network.</p>
         <ul class="did-list reveal">
             <li><strong>Same pipeline, another model:</strong> a provider layer runs the answers on a local LLM (qwen3:8b on Ollama) at home and on Claude in the cloud, with embeddings from Vertex AI.</li>
             <li><strong>Limits for a free demo:</strong> a region check, Google sign-in and daily quotas per address or account, counted in Redis.</li>
+            <li><strong>Sleeping when nobody asks:</strong> after 20 idle minutes the workers scale to zero while Kafka and Qdrant keep their data. Opening the page wakes them while the visitor types, and a question asked meanwhile waits in Kafka.</li>
             <li><strong>Safe to point at the web:</strong> the fetcher refuses private and internal addresses, also after redirects, so a question can't make it read the cluster's own services.</li>
         </ul>
     </div>
