@@ -46,7 +46,7 @@
   <rect class="box" x="635" y="60" width="195" height="180" rx="14"/>
   <text class="h" x="732" y="112">Searcher</text>
   <text class="s" x="732" y="142">LLM plans queries,</text>
-  <text class="s" x="732" y="166">SearXNG finds URLs</text>
+  <text class="s" x="732" y="166">Tavily finds URLs</text>
   <text class="scale" x="732" y="210">KEDA 1-3 replicas</text>
 
   <rect class="box hot" x="935" y="50" width="225" height="200" rx="14"/>

@@ -10,7 +10,7 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Christos Skapetis">
     <meta property="og:title" content="Streaming Web Question Answering on Kubernetes">
-    <meta property="og:description" content="Ask a question; the system searches the live web, reads the pages in parallel and answers with citations using a local LLM.">
+    <meta property="og:description" content="Ask a question; the system searches the live web, reads the pages in parallel and answers with citations. Public demo on Google Cloud coming soon.">
     <meta property="og:url" content="https://skapis9999.github.io/projects/streaming-qa.html">
     <meta property="og:image" content="https://skapis9999.github.io/og-image.png">
     <meta name="theme-color" content="#0a0a0c">
@@ -33,19 +33,21 @@
 
 <header class="p-hero">
     <div class="wrap">
-        <div class="kicker"><span class="num">P.07</span> Personal project · RAG &amp; Streaming <span class="rule"></span></div>
+        <div class="kicker"><span class="num">P.01</span> Personal project · RAG &amp; Streaming <span class="rule"></span></div>
         <h1>Streaming Web Question Answering on Kubernetes</h1>
-        <p class="tagline">Ask a question; the system searches the live web, reads the pages in parallel and answers with citations using a local LLM. My 2023 diploma thesis, rebuilt on Kafka and Spark.</p>
+        <p class="tagline">Ask a question; the system searches the live web, reads the pages in parallel and answers with citations. My 2023 diploma thesis, rebuilt on Kafka and Spark, with a public demo on the way.</p>
         <dl class="meta-grid">
             <div><dt>Type</dt><dd>Personal project</dd></div>
-            <div><dt>When</dt><dd>November 2026</dd></div>
-            <div><dt>Runs on</dt><dd>Local single-node Kubernetes</dd></div>
-            <div><dt>Stack</dt><dd>Kafka · Spark · Qdrant · Ollama · FastAPI · KEDA</dd></div>
+            <div><dt>When</dt><dd>November – December 2026</dd></div>
+            <div><dt>Runs on</dt><dd>Local Kubernetes · Google Cloud (demo coming soon)</dd></div>
+            <div><dt>Stack</dt><dd>Kafka · Spark · Qdrant · Ollama / Claude · Tavily · FastAPI · KEDA · Prometheus</dd></div>
         </dl>
         <div class="link-row">
             <a class="btn btn-primary" href="https://github.com/Skapis9999/Dynamic-Internet-based-Question-Answering-System" target="_blank" rel="noopener">View repository →</a>
+            <a class="btn btn-ghost" href="https://wqa-778111795428.europe-west4.run.app" target="_blank" rel="noopener">Live demo (coming soon) ↗</a>
             <a class="btn btn-ghost" href="https://github.com/Skapis9999/DiplomaThesis" target="_blank" rel="noopener">View the original thesis repository</a>
         </div>
+        <p class="tagline" style="font-size:0.9em;margin-top:14px">The demo is open to visitors in the Netherlands and Greece: one question a day, or three with Google sign-in.</p>
     </div>
 </header>
 
@@ -66,7 +68,7 @@
     <div class="wrap">
         <h2 class="reveal">From thesis to streaming system</h2>
         <div class="flow">
-            <div class="step reveal"><h3>Plan the search</h3><p>The LLM writes search queries and SearXNG finds the pages. In the thesis, this was keyword extraction and a Google search.</p></div>
+            <div class="step reveal"><h3>Plan the search</h3><p>The LLM writes search queries and Tavily finds the pages, with SearXNG as a fallback. In the thesis, this was keyword extraction and a Google search.</p></div>
             <div class="step reveal"><h3>Read in parallel</h3><p>Spark Structured Streaming fetches, cleans, chunks and embeds each page. The thesis pipeline read them one after another.</p></div>
             <div class="step reveal"><h3>Store the vectors</h3><p>Chunks go into Qdrant instead of Elasticsearch. Pages stay cached for 24 hours, so the next question can reuse them.</p></div>
             <div class="step reveal"><h3>Answer twice</h3><p>A fast answer after the first pages, a final one when all are read. The LLM now writes the answers, where the thesis extracted them.</p></div>
@@ -81,6 +83,8 @@
             <li><strong>Autoscaling on real load:</strong> KEDA scales the searcher and answerer between 1 and 3 replicas on Kafka consumer lag.</li>
             <li><strong>Operators over scripts:</strong> Strimzi manages Kafka and its topics, and the Spark Operator submits the streaming job and restarts it if it stops.</li>
             <li><strong>Removing a hidden wait:</strong> Spark's Kafka sink writes only when a whole micro-batch finishes, so one slow page held back every answer. Executors now publish each page's result as soon as it is done.</li>
+            <li><strong>Finding a memory leak that wasn't one:</strong> Spark executors kept being killed for running out of memory. Measured in the cluster, a 3&nbsp;MB page took ~100&nbsp;MB to parse and the allocator kept it; parsing one page at a time with a size cap cut executor peak memory from 825 to 626&nbsp;MB under 6 concurrent questions.</li>
+            <li><strong>Seeing where the time goes:</strong> Prometheus and Grafana track every stage, from search to the final answer, and Kafka UI shows the topics and consumer lag.</li>
             <li><strong>Answers you can check:</strong> citations are numbered per page, at most 3 chunks come from one source, and the model is told to say so when the sources don't contain the answer.</li>
         </ul>
     </div>
@@ -91,25 +95,37 @@
         <h2 class="reveal">Evaluation</h2>
         <p class="lede reveal">I replayed the <strong>49 questions from the thesis</strong> through the full system and graded each final answer against a reference answer.</p>
         <div class="stats reveal">
-            <div class="stat"><div class="value">84%</div><div class="label">of final answers graded correct (41 of 49)</div></div>
-            <div class="stat"><div class="value">20.3 s</div><div class="label">median time to the final answer</div></div>
-            <div class="stat teal"><div class="value">15.9 s</div><div class="label">median time to the fast answer</div></div>
+            <div class="stat"><div class="value">86%</div><div class="label">of final answers graded correct (42 of 49)</div></div>
+            <div class="stat"><div class="value">21.1 s</div><div class="label">median time to the final answer</div></div>
+            <div class="stat teal"><div class="value">14.6 s</div><div class="label">median time to the fast answer</div></div>
         </div>
-        <div class="bars reveal" style="margin-top:30px" role="img" aria-label="Share of answers graded correct: open questions 94 percent, factual questions 81 percent, time-sensitive questions 60 percent">
+        <div class="bars reveal" style="margin-top:30px" role="img" aria-label="Share of answers graded correct: open questions 94 percent, factual questions 81 percent, time-sensitive questions 80 percent">
             <div class="bar-row best"><div class="name">Open (17)</div><div class="bar-track"><div class="bar-fill" style="width:94%"></div></div><div class="val">94%</div></div>
             <div class="bar-row"><div class="name">Factual (26)</div><div class="bar-track"><div class="bar-fill" style="width:81%"></div></div><div class="val">81%</div></div>
-            <div class="bar-row"><div class="name">Time-sensitive (5)</div><div class="bar-track"><div class="bar-fill" style="width:60%"></div></div><div class="val">60%</div></div>
+            <div class="bar-row"><div class="name">Time-sensitive (5)</div><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div><div class="val">80%</div></div>
         </div>
         <p class="bars-note reveal">The remaining question was in a category of its own (obscure) and was graded correct.</p>
-        <p class="lede reveal" style="margin-top:26px"><strong>How far to trust these numbers.</strong> The grader is the same small model that writes the answers, and a manual check found it marked at least two correct answers wrong. The thesis measured all candidate answers rather than one final answer, so the two results are not directly comparable. And 33% of page fetches failed, which is the clearest thing left to improve.</p>
+        <p class="lede reveal" style="margin-top:26px"><strong>How far to trust these numbers.</strong> The grader is the same small model that writes the answers, and a manual check found it marked at least two correct answers wrong. The thesis measured all candidate answers rather than one final answer, so the two results are not directly comparable. And 28% of page fetches still fail, which is the clearest thing left to improve.</p>
+    </div>
+</section>
+
+<section class="p-section">
+    <div class="wrap">
+        <h2 class="reveal">Going public</h2>
+        <p class="lede reveal">The next step is a <a href="https://wqa-778111795428.europe-west4.run.app" target="_blank" rel="noopener">public demo</a> (coming soon). The web page and API run on Cloud Run; Kafka, Spark, Qdrant and the workers run on GKE Autopilot, reachable only over a private network.</p>
+        <ul class="did-list reveal">
+            <li><strong>Same pipeline, another model:</strong> a provider layer runs the answers on a local LLM (qwen3:8b on Ollama) at home and on Claude in the cloud, with embeddings from Vertex AI.</li>
+            <li><strong>Limits for a free demo:</strong> a region check, Google sign-in and daily quotas per address or account, counted in Redis.</li>
+            <li><strong>Safe to point at the web:</strong> the fetcher refuses private and internal addresses, also after redirects, so a question can't make it read the cluster's own services.</li>
+        </ul>
     </div>
 </section>
 
 <section class="p-section">
     <div class="wrap">
         <div class="pager">
-            <a href="jetbot.html" class="prev"><div class="dir">← Previous</div><div class="t">Autonomous JetBot</div></a>
-            <a href="local-agent.html" class="next"><div class="dir">Next →</div><div class="t">A Local AI Agent for My Files</div></a>
+            <a href="jobradar.html" class="prev"><div class="dir">← Previous</div><div class="t">JobRadar</div></a>
+            <a href="ttp.html" class="next"><div class="dir">Next →</div><div class="t">Temporal Token Propagation</div></a>
         </div>
     </div>
 </section>
