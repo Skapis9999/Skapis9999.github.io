@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>JobRadar | Christos Skapetis</title>
-    <meta name="description" content="A local pipeline that collects jobs from 450+ sources, ranks them with embeddings and a local LLM, learns from my tags, and integrates a headless AI agent.">
+    <meta name="description" content="A local pipeline that collects jobs from 800+ sources, ranks them with embeddings and a local LLM, learns from my tags, and integrates a headless AI agent.">
     <meta name="author" content="Christos Skapetis">
     <link rel="canonical" href="https://skapis9999.github.io/projects/jobradar.html">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Christos Skapetis">
     <meta property="og:title" content="JobRadar: LLM Job Matching with an AI Agent">
-    <meta property="og:description" content="Collects jobs from 450+ sources, scores them with a local LLM, and hands the best ones to a headless AI agent.">
+    <meta property="og:description" content="Collects jobs from 800+ sources, scores them with a local LLM, and hands the best ones to a headless AI agent.">
     <meta property="og:url" content="https://skapis9999.github.io/projects/jobradar.html">
     <meta property="og:image" content="https://skapis9999.github.io/og-image.png">
     <meta name="theme-color" content="#0a0a0c">
@@ -61,18 +61,18 @@
 <section class="p-section">
     <div class="wrap">
         <h2 class="reveal">The dashboard</h2>
-        <p class="lede reveal">This is the real interface, running on <strong>made-up sample data</strong>: the jobs, scores and charts below are illustrative, and the companies are placeholders. My real job search stays private.</p>
+        <p class="lede reveal">This is the real interface, running on <strong>my real data, pseudonymized</strong>: the jobs, scores and charts are real, but every company is replaced by a placeholder, links and ad text are removed, and nothing about my applications is shown.</p>
         <div class="stack">
             <figure class="figure reveal">
-                <div class="frame"><img src="../images/projects/jobradar/dashboard-matches.webp" alt="JobRadar's top matches table: jobs ranked by score with role type, city, distance, work mode and status, at placeholder companies" loading="lazy" width="1600" height="735"></div>
+                <div class="frame"><img src="../images/projects/jobradar/dashboard-matches.webp" alt="JobRadar's inbox: jobs ranked by score with role type, city, distance, flags and status, at placeholder companies" loading="lazy" width="1920" height="913"></div>
                 <figcaption><b>Ranked matches.</b> Every job that passes the rules gets a score, and filters narrow the list by role type, distance or work mode.</figcaption>
             </figure>
             <figure class="figure reveal">
-                <div class="frame"><img src="../images/projects/jobradar/dashboard-detail.webp" alt="A job's detail panel: the score breakdown, why it fits, a cover-letter angle and the skills that match, next to buttons that start the CV and letter agent" loading="lazy" width="1600" height="956"></div>
-                <figcaption><b>Why a job scored what it did.</b> The detail panel shows the breakdown behind each score, and it's where the CV and letter agent gets started.</figcaption>
+                <div class="frame"><img src="../images/projects/jobradar/dashboard-detail.webp" alt="A job's detail panel next to the list: why it fits, the skills that match, the gaps, skills the model claimed that are not in the profile, and a cover-letter angle" loading="lazy" width="1920" height="1075"></div>
+                <figcaption><b>Why a job scored what it did.</b> The detail panel shows the LLM's reasoning, the skills that match and the gaps, and flags skills the model claimed that are not in my profile. Its CV + letter tab starts the agent.</figcaption>
             </figure>
             <figure class="figure reveal">
-                <div class="frame"><img src="../images/projects/jobradar/dashboard-insights.webp" alt="Insights view: bar charts of the skills top matches ask for, recurring gaps, role types found and where collected jobs were filtered out" loading="lazy" width="1600" height="764"></div>
+                <div class="frame"><img src="../images/projects/jobradar/dashboard-insights.webp" alt="Insights view: bar charts of the skills top matches ask for, recurring gaps, role types found and where collected jobs were filtered out" loading="lazy" width="1650" height="1184"></div>
                 <figcaption><b>Insights across all jobs.</b> Which skills the best matches ask for, and which rule kept or dropped every collected job.</figcaption>
             </figure>
         </div>
@@ -83,7 +83,7 @@
     <div class="wrap">
         <h2 class="reveal">Size</h2>
         <div class="stats reveal">
-            <div class="stat"><div class="value">450+</div><div class="label">job sources collected from</div></div>
+            <div class="stat"><div class="value">800+</div><div class="label">job sources collected from</div></div>
             <div class="stat"><div class="value">30</div><div class="label">platform adapters, including a headless-browser crawler for custom sites</div></div>
             <div class="stat teal"><div class="value">±7.5</div><div class="label">points at most from the learned preference model, so it can nudge but not take over</div></div>
         </div>
