@@ -38,10 +38,10 @@
         <p class="tagline">One camera, one Jetson Nano, and a course full of traffic signs, QR codes, hand signals and racing flags. The car reads them all and drives the lap by itself.</p>
         <dl class="meta-grid">
             <div><dt>Team</dt><dd>6 students</dd></div>
-            <div><dt>My part</dt><dd>Racing-flag perception (red = stop, green = go)</dd></div>
+            <div><dt>My part</dt><dd>Racing-flag perception module</dd></div>
             <div><dt>Course</dt><dd>Embedded Visual Control, TU/e</dd></div>
             <div><dt>When</dt><dd>Spring 2025</dd></div>
-            <div><dt>Stack</dt><dd>ROS · Docker · YOLOv8 · MediaPipe · OpenCV</dd></div>
+            <div><dt>Stack</dt><dd>ROS 2 · Docker · YOLOv8 · MediaPipe · OpenCV</dd></div>
         </dl>
         <div class="link-row">
             <a class="btn btn-primary" href="https://www.youtube.com/watch?v=mwIgQCaTrQU" target="_blank" rel="noopener">Watch on YouTube →</a>
@@ -77,8 +77,8 @@
         <h2 class="reveal">What the car can see</h2>
         <div class="tiles">
             <div class="tile mine reveal">
-                <div class="flags" aria-hidden="true"><span class="red">RED · STOP</span><span class="green">GREEN · GO</span></div>
-                <div class="tile-body"><span class="mine-tag">My module</span><h3>Racing flags</h3><p>Borrowed from Formula&nbsp;1: wave a green flag and the car sets off, show red and it stops. It works by finding the dominant colour in each frame.</p></div>
+                <div class="flags" aria-hidden="true"></div>
+                <div class="tile-body"><span class="mine-tag">My module</span><h3>Racing flags</h3><p>Borrowed from Formula&nbsp;1: the car recognises the marshal's flags in the camera image and reacts to them.</p></div>
             </div>
             <div class="tile reveal">
                 <img src="../images/projects/jetbot/line-tracking.webp" alt="Camera view of the robot following a dark lane line" loading="lazy" width="900" height="725">

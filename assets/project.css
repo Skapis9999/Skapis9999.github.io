@@ -7,7 +7,7 @@
     --line: rgba(255,255,255,0.09);
     --text: #f2f0ea;
     --text-dim: #98979f;
-    --text-faint: #5c5b63;
+    --text-faint: #85848d;
     --accent: #ff5a36;
     --accent-soft: rgba(255,90,54,0.14);
     --accent-2: #5eead4;
@@ -289,15 +289,7 @@ nav {
 .tile .tile-body { padding: 16px 18px 18px; }
 .tile h3 { font-size: 1em; margin-bottom: 6px; }
 .tile p { color: var(--text-dim); font-size: 0.88em; line-height: 1.5; }
-.tile .flags { display: grid; grid-template-columns: 1fr 1fr; aspect-ratio: 4 / 3; border-bottom: 1px solid var(--line); }
-.tile .flags span {
-    display: flex; align-items: flex-end; justify-content: flex-start;
-    padding: 12px 14px;
-    font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 0.85em;
-    color: rgba(255,255,255,0.92);
-}
-.tile .flags .red { background: linear-gradient(160deg, #e5383b, #a4161a); }
-.tile .flags .green { background: linear-gradient(160deg, #2dc653, #137547); }
+.tile .flags { aspect-ratio: 4 / 3; border-bottom: 1px solid var(--line); background: conic-gradient(#e9e7e0 25%, #17171b 0 50%, #e9e7e0 0 75%, #17171b 0) 0 0 / 25% 33.334%; }
 .tile.mine { border-color: rgba(255,90,54,0.45); }
 .tile .mine-tag {
     font-family: 'JetBrains Mono', monospace;
