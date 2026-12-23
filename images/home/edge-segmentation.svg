@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" font-family="'Segoe UI', Inter, Arial, sans-serif">
+<title>Model sizes drawn to scale: 2.98M parameters with 0.503 IoU against 39.6M with 0.416</title>
+<defs><pattern id="d" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="16" cy="16" r="1.5" fill="#26262c"/></pattern>
+<radialGradient id="g"><stop offset="0" stop-color="#ff5a36" stop-opacity=".2"/><stop offset="1" stop-color="#ff5a36" stop-opacity="0"/></radialGradient></defs>
+<rect width="800" height="480" fill="#0e0e11"/><rect width="800" height="480" fill="url(#d)"/><circle cx="640" cy="90" r="330" fill="url(#g)"/>
+<circle cx="250" cy="240" r="165" fill="#1f1f25" stroke="#3a3a42" stroke-width="3"/><text x="250" y="232" font-size="46" fill="#f2f0ea" text-anchor="middle" font-weight="700">39.6M</text><text x="250" y="268" font-size="22" fill="#a5a4ac" text-anchor="middle" font-weight="600">Attention U-Net</text><text x="250" y="300" font-size="22" fill="#a5a4ac" text-anchor="middle" font-weight="600">0.416 IoU</text><circle cx="570" cy="150" r="45.3" fill="#5eead4"/><text x="570" y="258" font-size="46" fill="#5eead4" text-anchor="middle" font-weight="700">2.98M</text><text x="570" y="294" font-size="22" fill="#a5a4ac" text-anchor="middle" font-weight="600">adapted AFFormer</text><text x="570" y="326" font-size="24" fill="#f2f0ea" text-anchor="middle" font-weight="700">0.503 IoU</text>
+</svg>
